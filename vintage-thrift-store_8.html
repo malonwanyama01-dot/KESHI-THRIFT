@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keshi Thrift — Pre-Loved Women's Fashion, Thika Road</title>
+<meta name="description" content="Hand-picked pre-loved women's fashion on Thika Road, near Kenyatta University. Pay easily with M-Pesa Pochi la Biashara.">
+<meta name="theme-color" content="#5C2A3D">
+<meta property="og:title" content="Keshi Thrift — Pre-Loved Women's Fashion">
+<meta property="og:description" content="Hand-picked thrifted tops, dresses & accessories on Thika Road, near Kenyatta University. M-Pesa accepted. Delivery within Nairobi.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Marck+Script&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4A2E35;
+    --rose-deep:#5C2A3D;
+    --rose-deep2:#4A2233;
+    --rose:#C97B98;
+    --rose-soft:#E3A6BB;
+    --gold:#D8A33D;
+    --gold-deep:#B9852A;
+    --mauve:#9B6B86;
+    --blush:#F6DCE2;
+    --paper:#FBEDF0;
+    --paper-light:#FFF8FA;
+    --mpesa:#3a8f3a;
+    --display: "Playfair Display", serif;
+    --script: "Marck Script", cursive;
+    --body: "Quicksand", sans-serif;
+    --radius: 10px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    font-family:var(--body);
+    font-weight:500;
+    color:var(--ink);
+    background:var(--blush);
+    line-height:1.6;
+  }
+
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  .skip-link{
+    position:absolute; left:-999px; top:0;
+    background:var(--gold); color:var(--ink);
+    padding:8px 14px; z-index:200; font-family:var(--body); font-weight:700;
+  }
+  .skip-link:focus{left:0;}
+
+  :focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  .wrap{max-width:1140px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- BOW ICON (signature element) ---------- */
+  .bow{flex-shrink:0;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:var(--rose-deep);
+    color:var(--paper-light);
+    border-bottom:4px solid var(--gold);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+  }
+  .brand{
+    font-family:var(--display); font-weight:800; font-size:1.5rem;
+    letter-spacing:0.01em; text-decoration:none; color:var(--paper-light);
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .brand small{
+    font-family:var(--script); font-size:0.95rem; color:var(--gold);
+    letter-spacing:0.01em;
+  }
+  nav ul{
+    list-style:none; display:flex; gap:28px; margin:0; padding:0;
+  }
+  nav a{
+    text-decoration:none; font-weight:600; font-size:0.92rem;
+    letter-spacing:0.01em; color:var(--paper-light);
+    padding:6px 2px; border-bottom:2px solid transparent;
+  }
+  nav a:hover{border-bottom-color:var(--gold);}
+  .nav-toggle{display:none;}
+  .menu-btn{
+    display:none; background:none; border:2px solid var(--paper-light);
+    color:var(--paper-light); padding:8px 12px; font-family:var(--body);
+    font-weight:600; border-radius:var(--radius); cursor:pointer;
+  }
+
+  @media (max-width:760px){
+    nav ul{
+      flex-direction:column; gap:0;
+      position:absolute; left:0; right:0; top:100%;
+      background:var(--rose-deep); border-bottom:4px solid var(--gold);
+      max-height:0; overflow:hidden;
+    }
+    nav a{display:block; padding:14px 24px; border-bottom:1px solid rgba(255,255,255,0.1);}
+    .nav-toggle:checked ~ ul{max-height:400px;}
+    .menu-btn{display:inline-block;}
+  }
+
+  /* ---------- RIBBON TAG (signature element) ---------- */
+  .tag{
+    position:relative;
+    background:var(--paper-light);
+    border:1.5px solid var(--rose-deep);
+    border-radius:var(--radius);
+    padding:10px 18px;
+    font-family:var(--script);
+    font-size:1.1rem;
+    color:var(--rose-deep);
+    display:inline-flex; align-items:center; gap:8px;
+    box-shadow:2px 3px 0 rgba(92,42,61,0.2);
+  }
+  .tag.tilt-l{transform:rotate(-3deg);}
+  .tag.tilt-r{transform:rotate(2deg);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg,var(--rose-deep) 0%, var(--rose-deep2) 100%);
+    color:var(--paper-light);
+    padding:72px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  .hero h1{
+    font-family:var(--display); font-weight:800;
+    font-size:clamp(2.4rem, 5vw, 3.8rem);
+    line-height:1.08; margin:18px 0 18px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold);
+  }
+  .hero p.lede{
+    font-size:1.1rem; max-width:480px; color:var(--blush);
+    margin-bottom:30px; font-weight:500;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--body); font-weight:700; font-size:0.95rem;
+    padding:13px 26px; border-radius:var(--radius); text-decoration:none;
+    display:inline-block; border:2px solid transparent; cursor:pointer;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink);}
+  .btn-primary:hover{background:var(--gold-deep);}
+  .btn-outline{border-color:var(--paper-light); color:var(--paper-light);}
+  .btn-outline:hover{background:rgba(255,255,255,0.08);}
+
+  .hero-rack{position:relative; height:280px;}
+  .rack-bar{
+    position:absolute; top:0; left:0; right:0; height:6px;
+    background:var(--rose-soft); border-radius:3px;
+  }
+  .hanger{
+    position:absolute; top:6px; width:64px; text-align:center;
+    animation:sway 4.5s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{transform:rotate(-2deg);}
+    50%{transform:rotate(2deg);}
+  }
+  .hanger svg{margin:0 auto;}
+  .hanger:nth-child(2){left:8%; animation-delay:0.2s;}
+  .hanger:nth-child(3){left:32%; animation-delay:0.9s;}
+  .hanger:nth-child(4){left:56%; animation-delay:0.4s;}
+  .hanger:nth-child(5){left:80%; animation-delay:1.3s;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:76px 0;}
+  .section-head{
+    display:flex; align-items:baseline; gap:18px; margin-bottom:36px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-family:var(--display); font-weight:800; font-size:2.1rem;
+    margin:0; color:var(--rose-deep);
+  }
+  .script-label{
+    font-family:var(--script); font-size:1.15rem;
+    color:var(--gold-deep);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);}
+  .about .wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;
+  }
+  .about p{max-width:520px; font-size:1.02rem;}
+  .about-stats{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .stat{
+    background:var(--paper-light); border:1.5px solid var(--rose-deep);
+    border-radius:var(--radius); padding:20px;
+    box-shadow:3px 4px 0 rgba(92,42,61,0.1);
+  }
+  .stat strong{
+    display:block; font-family:var(--display); font-size:1.9rem;
+    color:var(--rose-deep); font-weight:800;
+  }
+  .stat span{font-size:0.88rem; color:var(--ink); opacity:0.85;}
+
+  /* ---------- CATEGORIES ---------- */
+  .categories{background:var(--rose-deep); color:var(--paper-light);}
+  .categories .section-head h2{color:var(--paper-light);}
+  .cat-rack{position:relative; padding-top:40px;}
+  .cat-rack::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:var(--rose-soft); border-radius:2px;
+  }
+  .cat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  @media (max-width:900px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.cat-grid{grid-template-columns:1fr;}}
+  .cat-card{position:relative; text-align:center;}
+  .cat-card::before{
+    content:""; position:absolute; left:50%; top:-40px; width:2px; height:40px;
+    background:var(--rose-soft); transform:translateX(-50%);
+  }
+  .cat-tag{
+    background:var(--paper-light); color:var(--ink);
+    border:1.5px solid var(--rose-deep); border-radius:var(--radius);
+    padding:26px 16px 18px; transition:transform 0.2s ease;
+  }
+  .cat-card:hover .cat-tag{transform:translateY(-6px) rotate(-1deg);}
+  .cat-tag .bow{margin:0 auto 10px; color:var(--gold-deep);}
+  .cat-tag h3{
+    font-family:var(--display); font-weight:700; font-size:1.2rem; margin:6px 0 6px;
+  }
+  .cat-tag p{margin:0; font-size:0.88rem; opacity:0.8;}
+
+  /* ---------- FEATURED FINDS ---------- */
+  .finds{background:var(--paper);}
+  .find-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media (max-width:900px){.find-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.find-grid{grid-template-columns:1fr;}}
+  .find-card{
+    background:var(--paper-light); border:1.5px solid var(--rose-deep);
+    border-radius:var(--radius); overflow:hidden;
+    box-shadow:3px 4px 0 rgba(92,42,61,0.1);
+  }
+  .find-visual{
+    height:170px; display:flex; align-items:center; justify-content:center;
+    background:repeating-linear-gradient(135deg, var(--blush) 0 14px, var(--paper) 14px 28px);
+    border-bottom:1.5px solid var(--rose-deep);
+  }
+  .find-visual svg{width:64px; height:64px;}
+  .find-body{padding:18px;}
+  .find-body h3{
+    font-family:var(--display); font-weight:700; font-size:1.15rem; margin:0 0 4px;
+  }
+  .find-meta{font-size:0.85rem; opacity:0.8; margin-bottom:12px;}
+  .find-footer{display:flex; align-items:center; justify-content:space-between;}
+  .price-tag{
+    font-family:var(--script); font-size:1.05rem; background:var(--gold);
+    color:var(--ink); padding:4px 12px; border-radius:var(--radius);
+  }
+  .condition{
+    font-size:0.78rem; font-weight:700; color:var(--mauve);
+    border:1.5px solid var(--mauve); padding:3px 8px; border-radius:var(--radius);
+  }
+
+  /* ---------- HOW TO BUY ---------- */
+  .howto{background:var(--rose-deep2);}
+  .howto .section-head h2{color:var(--paper-light);}
+  .howto .script-label{color:var(--gold);}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; color:var(--paper-light);}
+  @media (max-width:860px){.steps{grid-template-columns:1fr;}}
+  .step{
+    background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.25);
+    border-radius:var(--radius); padding:26px;
+  }
+  .step .num{
+    font-family:var(--display); font-weight:800; font-size:2.2rem;
+    color:var(--gold); display:block; margin-bottom:8px;
+  }
+  .step h3{margin:0 0 8px; font-family:var(--display); font-size:1.2rem;}
+  .step p{margin:0; font-size:0.92rem; color:var(--blush);}
+  .mpesa-note{
+    margin-top:34px; background:var(--paper-light); color:var(--ink);
+    border-radius:var(--radius); padding:20px 24px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    border-left:6px solid var(--mpesa);
+  }
+  .mpesa-note strong{font-family:var(--script); font-size:1.1rem; color:var(--mpesa);}
+
+  /* ---------- LOCATION ---------- */
+  .locations{background:var(--paper);}
+  .loc-grid{display:flex; justify-content:center;}
+  .loc-card{
+    background:var(--paper-light); border:1.5px solid var(--rose-deep);
+    border-radius:var(--radius); padding:32px;
+    box-shadow:3px 4px 0 rgba(92,42,61,0.1);
+    max-width:520px; width:100%;
+  }
+  .loc-card h3{
+    font-family:var(--display); font-weight:700; font-size:1.5rem; margin:0 0 4px;
+    color:var(--rose-deep);
+  }
+  .loc-card .landmark{
+    font-family:var(--script); color:var(--gold-deep); font-size:1.05rem; margin:0 0 16px;
+  }
+  .loc-card dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:8px 14px; font-size:0.94rem;}
+  .loc-card dt{font-weight:700; color:var(--mauve);}
+  .loc-card dd{margin:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--rose-deep); color:var(--blush); padding:56px 0 30px;}
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:32px; flex-wrap:wrap; margin-bottom:40px;
+  }
+  .footer-cta h2{font-family:var(--display); color:var(--paper-light); font-size:1.8rem; margin:0 0 12px;}
+  .footer-cta p{max-width:380px; margin:0 0 18px; font-size:0.95rem;}
+  .whatsapp-btn{
+    background:var(--mpesa); color:#fff; font-weight:700;
+    padding:13px 24px; border-radius:var(--radius); text-decoration:none;
+    display:inline-block;
+  }
+  .whatsapp-btn:hover{background:#2f7a2f;}
+  .footer-links h4{
+    font-family:var(--script); font-size:1.1rem;
+    color:var(--gold); margin:0 0 12px;
+  }
+  .footer-links ul{list-style:none; margin:0; padding:0;}
+  .footer-links li{margin-bottom:8px; font-size:0.9rem;}
+  .footer-links a{text-decoration:none;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.15); padding-top:20px;
+    font-size:0.82rem; opacity:0.75;
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <div class="nav-row wrap" style="padding-left:0;padding-right:0;max-width:1140px;margin:0 auto;">
+    <a class="brand" href="#main">Keshi Thrift <small>boutique</small></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="menu-btn">Menu</label>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#categories">Shop</a></li>
+        <li><a href="#finds">Featured</a></li>
+        <li><a href="#howto">How to Buy</a></li>
+        <li><a href="#locations">Visit Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag tilt-l">
+          <svg class="bow" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true"><path d="M12 8 L2 2 L2 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8 L22 2 L22 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="8" r="2.2" fill="currentColor"/></svg>
+          pre-loved & pretty
+        </span>
+        <h1>Someone's closet.<br>Your next <em>favorite dress.</em></h1>
+        <p class="lede">A curated women's-only thrift boutique on Thika Road, near Kenyatta University. Fresh pieces every week, quality checked, paid for the easy way — M-Pesa. Delivery available within Nairobi.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#categories">Shop the Rack</a>
+          <a class="btn btn-outline" href="#locations">Visit Us</a>
+        </div>
+      </div>
+      <div class="hero-rack" aria-hidden="true">
+        <div class="rack-bar"></div>
+        <div class="hanger">
+          <svg viewBox="0 0 48 56" width="48" height="56"><path d="M24 4a4 4 0 0 1 4 4c0 2-1.5 3-3 4l11 8c2 1 3 2 3 4v2H9v-2c0-2 1-3 3-4l11-8c-1.5-1-3-2-3-4a4 4 0 0 1 4-4z" fill="none" stroke="#E3A6BB" stroke-width="2"/></svg>
+        </div>
+        <div class="hanger">
+          <svg viewBox="0 0 48 56" width="48" height="56"><path d="M24 4a4 4 0 0 1 4 4c0 2-1.5 3-3 4l11 8c2 1 3 2 3 4v2H9v-2c0-2 1-3 3-4l11-8c-1.5-1-3-2-3-4a4 4 0 0 1 4-4z" fill="none" stroke="#D8A33D" stroke-width="2"/></svg>
+        </div>
+        <div class="hanger">
+          <svg viewBox="0 0 48 56" width="48" height="56"><path d="M24 4a4 4 0 0 1 4 4c0 2-1.5 3-3 4l11 8c2 1 3 2 3 4v2H9v-2c0-2 1-3 3-4l11-8c-1.5-1-3-2-3-4a4 4 0 0 1 4-4z" fill="none" stroke="#E3A6BB" stroke-width="2"/></svg>
+        </div>
+        <div class="hanger">
+          <svg viewBox="0 0 48 56" width="48" height="56"><path d="M24 4a4 4 0 0 1 4 4c0 2-1.5 3-3 4l11 8c2 1 3 2 3 4v2H9v-2c0-2 1-3 3-4l11-8c-1.5-1-3-2-3-4a4 4 0 0 1 4-4z" fill="none" stroke="#9B6B86" stroke-width="2"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <span class="script-label">The story</span>
+        <h2 style="font-family:var(--display);font-weight:800;font-size:2.1rem;margin:8px 0 18px;color:var(--rose-deep);">Every piece has a past.</h2>
+        <p>We sort through bales of secondhand women's clothing by hand, keep the gems, and let go of the rest. What lands on our racks has been checked for fabric, fit, and wear — so you get the thrill of a good find without the guesswork.</p>
+        <p>It's also kinder on your wallet and on the planet than buying new — one woman's old favorite becomes your new one, again and again.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><strong>1</strong><span>Boutique on Thika Road</span></div>
+        <div class="stat"><strong>100%</strong><span>Women's wear, hand-checked</span></div>
+        <div class="stat"><strong>Weekly</strong><span>New bales unpacked</span></div>
+        <div class="stat"><strong>M-Pesa</strong><span>Pochi la Biashara accepted</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Shop the rack</h2>
+        <span class="script-label">sorted by section</span>
+      </div>
+      <div class="cat-rack">
+        <div class="cat-grid">
+          <div class="cat-card">
+            <div class="cat-tag">
+              <svg class="bow" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M12 8 L2 2 L2 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8 L22 2 L22 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="8" r="2.2" fill="currentColor"/></svg>
+              <h3>Dresses</h3>
+              <p>Wrap, midi, slip & maxi</p>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-tag">
+              <svg class="bow" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M12 8 L2 2 L2 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8 L22 2 L22 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="8" r="2.2" fill="currentColor"/></svg>
+              <h3>Tops & Tanks</h3>
+              <p>Tanks, tees & ringer tops</p>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-tag">
+              <svg class="bow" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M12 8 L2 2 L2 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8 L22 2 L22 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="8" r="2.2" fill="currentColor"/></svg>
+              <h3>Skirts & Sets</h3>
+              <p>Denim, pleated, co-ords</p>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-tag">
+              <svg class="bow" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><path d="M12 8 L2 2 L2 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8 L22 2 L22 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="8" r="2.2" fill="currentColor"/></svg>
+              <h3>Shoes & Bags</h3>
+              <p>Heels, flats, totes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED FINDS -->
+  <section class="finds" id="finds">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Featured finds</h2>
+        <span class="script-label">this week's picks</span>
+      </div>
+      <p style="margin:-20px 0 32px;font-size:0.92rem;color:var(--mauve);font-weight:600;">No holes, no stains, no funny smells — every piece is checked before it hits the rack.</p>
+      <div class="find-grid">
+
+        <div class="find-card">
+          <div class="find-visual">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5C2A3D" stroke-width="2"><path d="M22 10l-6 6 2 6h4v34h20V22h4l2-6-6-6c-2 3-6 4-10 4s-8-1-10-4z"/></svg>
+          </div>
+          <div class="find-body">
+            <h3>Striped Ringer Tank</h3>
+            <p class="find-meta">Size M · Rainbow stripe</p>
+            <div class="find-footer">
+              <span class="price-tag">KES 350</span>
+              <span class="condition">Gently Worn</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="find-card">
+          <div class="find-visual">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#D8A33D" stroke-width="2"><path d="M20 10l-9 7 3 7h6v32h24V24h6l3-7-9-7c-2 3-6 4-12 4s-10-1-12-4z"/><circle cx="40" cy="30" r="3"/></svg>
+          </div>
+          <div class="find-body">
+            <h3>Vintage Graphic Tee</h3>
+            <p class="find-meta">Size S · Cream, small print</p>
+            <div class="find-footer">
+              <span class="price-tag">KES 300</span>
+              <span class="condition">Like New</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="find-card">
+          <div class="find-visual">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#9B6B86" stroke-width="2"><path d="M22 8l-4 4 2 4h24l2-4-4-4M20 16l-4 40h32l-4-40"/></svg>
+          </div>
+          <div class="find-body">
+            <h3>Floral Wrap Dress</h3>
+            <p class="find-meta">Size S · Lightweight cotton</p>
+            <div class="find-footer">
+              <span class="price-tag">KES 950</span>
+              <span class="condition">Gently Worn</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="find-card">
+          <div class="find-visual">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5C2A3D" stroke-width="2"><path d="M20 10l-8 8 4 6h4v32h24V24h4l4-6-8-8a8 8 0 0 1-16 0z"/></svg>
+          </div>
+          <div class="find-body">
+            <h3>Women's Denim Jacket</h3>
+            <p class="find-meta">Size M · Classic blue wash</p>
+            <div class="find-footer">
+              <span class="price-tag">KES 1,400</span>
+              <span class="condition">Like New</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="find-card">
+          <div class="find-visual">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#D8A33D" stroke-width="2"><path d="M20 14h24l6 38H14z M24 14v6M32 14v8M40 14v6"/></svg>
+          </div>
+          <div class="find-body">
+            <h3>Pleated Midi Skirt</h3>
+            <p class="find-meta">Size 10 · Dusty rose</p>
+            <div class="find-footer">
+              <span class="price-tag">KES 550</span>
+              <span class="condition">Gently Worn</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="find-card">
+          <div class="find-visual">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#9B6B86" stroke-width="2"><path d="M12 46c4-2 10-2 14 0l16-4c4-1 8 1 10 4l2 4H12z M18 46v-8c0-4 3-7 7-7"/></svg>
+          </div>
+          <div class="find-body">
+            <h3>Strappy Block Heels</h3>
+            <p class="find-meta">EU 38 · Blush pink</p>
+            <div class="find-footer">
+              <span class="price-tag">KES 900</span>
+              <span class="condition">Gently Worn</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO BUY -->
+  <section class="howto" id="howto">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How to buy</h2>
+        <span class="script-label">three steps, no fuss</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Pick your pieces</h3>
+          <p>Browse in-store, or message us on WhatsApp with your size and what you're after.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Pay with M-Pesa</h3>
+          <p>Lipa na M-Pesa using our Pochi la Biashara number at the till — quick and cashless.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Take it home</h3>
+          <p>We confirm payment, bag up your finds, and you walk out ready to wear.</p>
+        </div>
+      </div>
+      <div class="mpesa-note">
+        <span class="tag tilt-r" style="background:var(--paper-light);">
+          <svg class="bow" viewBox="0 0 24 16" width="18" height="13" aria-hidden="true"><path d="M12 8 L2 2 L2 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8 L22 2 L22 14 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="8" r="2.2" fill="currentColor"/></svg>
+          Pochi la Biashara: 0724 972 093
+        </span>
+        <span><strong>No till fees on your end</strong> — just Lipa na M-Pesa and show your confirmation message at checkout.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="locations" id="locations">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Find us</h2>
+        <span class="script-label">one cosy boutique</span>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card">
+          <h3>Thika Road Boutique</h3>
+          <p class="landmark">Right near Kenyatta University</p>
+          <dl>
+            <dt>Address</dt><dd>Thika Road, opposite Kenyatta University main gate</dd>
+            <dt>Hours</dt><dd>Mon – Sat, 8:00 AM – 7:00 PM</dd>
+            <dt>Phone</dt><dd>0724 972 093 (call or WhatsApp)</dd>
+            <dt>Delivery</dt><dd>Available within Nairobi</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-cta">
+        <h2>Got a size in mind?</h2>
+        <p>Message us on WhatsApp and we'll check what's on the rack right now, just off Thika Road. Delivery available within Nairobi.</p>
+        <a class="whatsapp-btn" href="https://wa.me/254724972093" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <div class="footer-links">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#locations">Thika Road, near Kenyatta University</a></li>
+          <li><a href="#categories">Shop the Rack</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/keshi_thrifts" target="_blank" rel="noopener">@keshi_thrifts on Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Keshi Thrift. Pre-loved women's fashion, Thika Road, Kenya.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
